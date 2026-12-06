@@ -1,0 +1,87 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  COUNTY_OFFICIAL
+  WAREHOUSE_MANAGER
+  ENUMERATOR
+  DISTRIBUTION_CLERK
+}
+
+enum DispatchStatus {
+  IN_TRANSIT
+  RECEIVED
+  DISCREPANCY_FLAGGED
+}
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      Role
+  subCounty String   @default("Turkana Central")
+  createdAt DateTime @default(now())
+}
+
+model Household {
+  id              String         @id @default(uuid())
+  clientOfflineId String?        @unique
+  headName        String
+  nationalId      String?        @unique
+  phone           String
+  subCounty       String
+  ward            String
+  headcount       Int
+  vulnerability   String         @default("STANDARD")
+  qrToken         String         @unique @default(uuid())
+  registeredBy    String
+  createdAt       DateTime       @default(now())
+  distributions   Distribution[]
+}
+
+model InventoryBatch {
+  id           String   @id @default(uuid())
+  itemName     String
+  quantityBags Int
+  unitCostKes  Float
+  warehouse    String
+  createdAt    DateTime @default(now())
+}
+
+model Dispatch {
+  id               String         @id @default(uuid())
+  itemName         String
+  dispatchedBags   Int
+  receivedBags     Int?
+  destinationWard  String
+  status           DispatchStatus @default(IN_TRANSIT)
+  dispatchedBy     String
+  verifiedBy       String?
+  discrepancyNotes String?
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+}
+
+model Distribution {
+  id            String    @id @default(uuid())
+  householdId   String
+  household     Household @relation(fields: [householdId], references: [id])
+  cycleName     String
+  allocatedBags Int
+  distributedBy String
+  ward          String
+  collectedAt   DateTime  @default(now())
+
+  @@unique([householdId, cycleName])
+}
