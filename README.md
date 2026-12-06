@@ -90,3 +90,21 @@ cd ../api
 npm run test      # Run unit tests (ration calculation, duplicate blocking, transit discrepancy flags)
 npm run test:e2e  # Run end-to-end API authentication & route guard tests
 ```
+
+## Screenshots
+
+### Login & Role Switcher
+
+![Login Page](docs/screenshots/login.png)
+
+### County Official Oversight & Budget Dashboard
+
+![County Dashboard](docs/screenshots/county-official.png)
+
+### Offline Enumerator Registration & QR Card
+
+![Enumerator Offline QR](docs/screenshots/field-enumerator.png)
+
+### Distribution Clerk Duplicate Claim Lock
+
+![Clerk Verification](docs/screenshots/distribution-clerk.png)
