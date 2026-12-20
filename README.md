@@ -1,4 +1,4 @@
-# ChakulaTrack — Relief Food Distribution & Anti-Diversion Platform (SDG 2 & SDG 16)
+# ChakulaTrack - Relief Food Distribution & Anti-Diversion Platform (SDG 2 & SDG 16)
 
 ChakulaTrack is an end-to-end humanitarian supply chain and census platform designed for Arid and Semi-Arid Lands (ASALs) such as Turkana County, Kenya. It eliminates duplicate relief food claims ("quadruple-dipping"), tracks warehouse-to-ward food consignments to prevent transit theft, and provides county officials with accurate census-based budget forecasts.
 
